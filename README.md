@@ -19,7 +19,7 @@ El repositorio incluye el catálogo comprimido y su índice. Para probar la demo
 
 ### Conexión con TMDB
 
-El backend admite `TMDB_READ_TOKEN` (token de lectura) o `TMDB_API_KEY` (clave v3). En una instalación nueva, copiá `.env.example` como `.env`, completá una de las variables y reiniciá el servidor. La copia local de este proyecto ya tiene la credencial configurada. El servidor lee el secreto y envía a los clientes únicamente los datos de las fichas. Git excluye `.env`.
+El backend admite `TMDB_READ_TOKEN` (token de lectura) o `TMDB_API_KEY` (clave v3). En una instalación nueva, copiá `.env.example` como `.env`, completá una de las variables y reiniciá el servidor. El servidor lee el secreto y envía a los clientes únicamente los datos de las fichas. Git excluye `.env`.
 
 La búsqueda combina coincidencias locales de texto con candidatos de TMDB y devuelve los títulos presentes en los datos de la cátedra. Para vincular una carátula se comprueban tipo, año y nombre localizado u original. Para obras extranjeras se contrasta también el título de distribución en inglés usando el mismo identificador de TMDB. Los candidatos ambiguos quedan sin imagen. En la portada se verificaron manualmente dos casos, *Arrival* de 2016 y *WALL-E* de 2008. Las diferencias de traducción, de puntuación o entre el año de una temporada y el estreno de una serie pueden dejar títulos sin correspondencia. Los catálogos representan una captura histórica de las plataformas.
 
@@ -39,7 +39,7 @@ La portada conserva una pequeña selección de metadatos e imágenes para la dem
 
 ## Reproducir los datos y los notebooks
 
-Los seis archivos de origen están en la [carpeta de la cátedra](https://drive.google.com/drive/folders/1d5cZwd4Fw5cHL_QtWL_9qW5sqZwxsaYe). Extraé los cuatro catálogos y `rating1.rar` con una herramienta compatible con RAR. Descomprimí `rating2.zip`. Los archivos `netflix_titles.csv`, `amazon_prime_titles.csv`, `hulu_titles.csv`, `disney_plus_titles.csv`, `rating1.csv` y `rating2.csv` deben quedar en `datos/originales/`. La copia local ya los contiene. Los originales quedan fuera del control de versiones.
+Los seis archivos de origen están en la [carpeta de la cátedra](https://drive.google.com/drive/folders/1d5cZwd4Fw5cHL_QtWL_9qW5sqZwxsaYe). Extraé los cuatro catálogos y `rating1.rar` con una herramienta compatible con RAR. Descomprimí `rating2.zip`. Los archivos `netflix_titles.csv`, `amazon_prime_titles.csv`, `hulu_titles.csv`, `disney_plus_titles.csv`, `rating1.csv` y `rating2.csv` deben quedar en `datos/originales/`. Los originales quedan fuera del control de versiones.
 
 Con el entorno virtual activo:
 
@@ -238,4 +238,4 @@ En los endpoints por título se devuelven todas las coincidencias, con año y pl
 
 `GET /api/portada` devuelve la selección inicial. `GET /api/buscar?q=...&pagina=1` devuelve 12 resultados por página y el total de coincidencias. `GET /api/titulos/{id}` entrega la ficha y los cinco vecinos calculados por el modelo. `GET /api/titulos/{id}/tmdb` resuelve la parte visual de una tarjeta.
 
-El proyecto está verificado en local. Para la entrega pública quedan pendientes la publicación del repositorio y la URL de la API. El archivo `render.yaml` permite desplegar el repositorio como Web Service en Render. Configurá `TMDB_READ_TOKEN` como secreto del servicio para activar la búsqueda externa. El despliegue instala `requirements.txt` e inicia un único proceso de Uvicorn. Comprobá el catálogo y `/docs` en la URL pública antes de incorporarla a la entrega. [Guía oficial de Render para FastAPI](https://render.com/docs/deploy-fastapi).
+El código, los notebooks y los datos procesados están disponibles en el [repositorio público de GitHub](https://github.com/AxelFernandez/fotograma-recomendaciones). El archivo `render.yaml` permite desplegar el repositorio como Web Service en Render. Configurá `TMDB_READ_TOKEN` como secreto del servicio para activar la búsqueda externa. El despliegue instala `requirements.txt` e inicia un único proceso de Uvicorn. Comprobá el catálogo y `/docs` en la URL pública antes de incorporarla a la entrega. [Guía oficial de Render para FastAPI](https://render.com/docs/deploy-fastapi).
