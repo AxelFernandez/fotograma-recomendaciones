@@ -4,6 +4,16 @@ Proyecto final de Ingeniería de Datos y Sistema de Recomendación. La aplicaci�
 
 [Abrir Fotograma](https://fotograma-recomendaciones.vercel.app/) · [Probar la API en Swagger](https://fotograma-recomendaciones.vercel.app/docs)
 
+## Etapas y tecnologías
+
+| Etapa | Qué se hizo | Herramientas |
+|---|---|---|
+| [ETL](notebooks/01_ETL.ipynb) | Unir cuatro catálogos, depurar las valoraciones y calcular votos y promedios por título | Python 3.12, pandas |
+| [Análisis exploratorio](notebooks/02_EDA.ipynb) | Medir faltantes por plataforma, estudiar duraciones y votos, y justificar el umbral de 100 votos | Jupyter, pandas, Matplotlib, Seaborn y WordCloud |
+| [Recomendación](notebooks/03_recomendacion.ipynb) | Construir el índice de contenido, comparar tres métodos y comprobar el efecto de excluir el relleno | scikit-learn, NumPy y matrices dispersas de SciPy |
+| API y catálogo web | Servir las consultas, la búsqueda y las fichas. Enriquecer los datos con TMDB desde el servidor | FastAPI, Uvicorn, HTTPX, HTML, CSS y JavaScript |
+| Pruebas y publicación | Verificar consultas y publicar código, notebooks y demo | unittest, FastAPI TestClient, GitHub y Vercel |
+
 ## Ejecutar en local
 
 Se verificó con Python 3.12.13. Desde la raíz del repositorio, en macOS o Linux:
@@ -91,15 +101,29 @@ Cada título recibe entre 54 y 125 votos. La mediana es 87 y el percentil 90 es 
 
 Scikit-learn transforma la descripción y las etiquetas de género en una matriz dispersa TF-IDF de **22.998 × 40.018**. El producto del vector de consulta normalizado con el índice devuelve la similitud del coseno. Se excluyen el nombre de la consulta y los nombres ya elegidos. Cada consulta usa un único vector de similitudes. Para títulos homónimos, la API devuelve cinco sugerencias por registro con año y plataforma. Las fichas del frontend usan el identificador del registro elegido.
 
-Sobre 200 títulos elegidos con semilla 42 se observaron las siguientes proporciones entre 1.000 recomendaciones por método:
+La portada y el recomendador excluyen como candidatos los 14 registros cuyo nombre completo sigue el patrón `ACT <número> - Series <número>`, con el prefijo opcional `Clip:`. Los registros se conservan en el catálogo para reproducir las estadísticas. El recomendador recorre el ranking hasta reunir cinco nombres válidos.
 
-| Método | Pares con al menos un género compartido |
-|---|---:|
-| Cinco títulos al azar | 11,9 % |
-| TF-IDF de la descripción | 29,4 % |
-| TF-IDF de descripción y géneros | 50,9 % |
+Se repitió la evaluación con los mismos 200 registros elegidos con semilla 42, cinco recomendaciones por registro y 1.000 pares por método. Las dos columnas centrales muestran la proporción de sugerencias que comparten al menos un género con la obra consultada.
 
-El género está presente en el texto del último modelo y en la propia métrica. La comparación con la variante de solo descripción ayuda a interpretar esa ventaja. Para medir satisfacción harían falta preferencias o evaluaciones de espectadores.
+| Método | Antes | Con filtro | Sugerencias de relleno antes → después |
+|---|---:|---:|---:|
+| Cinco títulos al azar | 11,9 % | 12,0 % | 2 → 0 |
+| TF-IDF de la descripción | 29,4 % | 29,4 % | 0 → 0 |
+| TF-IDF de descripción y géneros (publicado) | 50,9 % | **55,8 %** | **78 → 0** |
+
+Antes del filtro, 19 de las 200 consultas recibían al menos una sugerencia de relleno. Al reemplazar esas posiciones por los siguientes títulos del ranking, los pares con género compartido pasaron de 509 a 558. El género forma parte del texto del último modelo y de la propia métrica. El resultado mide coincidencia temática según las etiquetas del catálogo. Para medir satisfacción harían falta evaluaciones de espectadores. Se eligió el enfoque por contenido porque permite recomendar por título y explicar el orden a partir de la sinopsis y los géneros. Las valoraciones se usan para las estadísticas de la API.
+
+### Caso de prueba · Dark
+
+La búsqueda exacta encuentra dos obras. El año mostrado es el que figura en el catálogo de origen. Antes del filtro, las cinco posiciones de la serie de Netflix mostraban etiquetas como `Clip: ACT 2 - Series 5`. La película de Amazon Prime ya devolvía cinco títulos válidos. [Consultar ambas listas en la API](https://fotograma-recomendaciones.vercel.app/recomendacion/Dark).
+
+| Puesto | [Serie de Netflix · 2020](https://fotograma-recomendaciones.vercel.app/titulo/ns2328) | [Película de Amazon Prime · 2018](https://fotograma-recomendaciones.vercel.app/titulo/as6094) |
+|---:|---|---|
+| 1 | Who Killed Sara? | Like Blood |
+| 2 | THE STRANGER | Jiu Jitsu |
+| 3 | Altered Carbon | Go Go Babies in Car City |
+| 4 | Love Rain | Country Comfort |
+| 5 | Teresa | Fragmented |
 
 ## Consultas verificadas
 
@@ -241,6 +265,15 @@ En los endpoints por título se devuelven todas las coincidencias, con año y pl
 `GET /api/portada` devuelve el destacado y sortea ocho títulos para **Explorar el catálogo** en cada carga. El sorteo recorre los nombres únicos de las cuatro plataformas, excluye el destacado y omite etiquetas de relleno como `ACT 2 - Series 8`. Si hay varias fichas del mismo nombre, se elige una al azar. Las cinco recomendaciones de cada ficha siguen el orden de similitud del modelo.
 
 `GET /api/buscar?q=...&pagina=1` devuelve 12 resultados por página y el total de coincidencias. `GET /api/titulos/{id}` entrega la ficha y los cinco vecinos calculados por el modelo. `GET /api/titulos/{id}/tmdb` resuelve la parte visual de una tarjeta.
+
+Los enlaces abren el JSON completo. Para reproducir el extracto de cada respuesta, ejecutá `curl -fsS 'URL' | jq -c 'FILTRO'` con la dirección del enlace y el filtro de su fila.
+
+| Consulta | Filtro de jq | Resultado |
+|---|---|---|
+| [Portada](https://fotograma-recomendaciones.vercel.app/api/portada) | `{destacado: .destacado.id, cantidad: (.seleccion \| length)}` | `{"destacado":"ns341","cantidad":8}` |
+| [Buscar «Buscando a Nemo», página 1](https://fotograma-recomendaciones.vercel.app/api/buscar?q=Buscando%20a%20Nemo&pagina=1) | `{total, ids: [.resultados[].id]}` | `{"total":2,"ids":["ds890","ds889"]}` |
+| [Ficha de Dark de Netflix](https://fotograma-recomendaciones.vercel.app/api/titulos/ns2328) | `{id, recomendaciones: [.recomendaciones[].id]}` | `{"id":"ns2328","recomendaciones":["ns870","ns2980","ns2875","ns7349","ns8166"]}` |
+| [Ficha TMDB de Finding Nemo](https://fotograma-recomendaciones.vercel.app/api/titulos/ds890/tmdb) | `.tmdb \| {tmdb_id, titulo}` | `{"tmdb_id":12,"titulo":"Buscando a Nemo"}` |
 
 La producción se ejecuta en el plan Hobby de Vercel. La [aplicación](https://fotograma-recomendaciones.vercel.app/) y la [documentación de la API](https://fotograma-recomendaciones.vercel.app/docs) son de acceso público. Se verificaron por HTTP los siete endpoints y se probó en navegador la búsqueda de **Buscando a Nemo** con las cinco recomendaciones de su ficha.
 

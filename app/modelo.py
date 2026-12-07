@@ -1,10 +1,13 @@
 import hashlib
 import json
+import re
 
 import numpy as np
 from scipy.sparse import load_npz
 
 from .base import PROCESADOS, normalizar
+
+TITULO_DE_RELLENO = re.compile(r"(?:clip:\s*)?act\s+\d+\s*[-–]\s*series\s+\d+")
 
 
 def firma(filas):
@@ -15,9 +18,9 @@ def firma(filas):
     return huella.hexdigest()
 
 
-def vecinos(matriz, nombres, posicion, limite=5):
+def vecinos(matriz, nombres, posicion, limite=5, *, excluir):
     similitud = (matriz @ matriz[posicion].T).toarray().ravel()
-    vistos = {nombres[posicion]}
+    vistos = {nombres[posicion], *excluir}
     resultado = []
     for i in np.argsort(-similitud, kind="stable"):
         if nombres[i] in vistos:
@@ -33,9 +36,10 @@ class Modelo:
     def __init__(self, filas):
         self.matriz = load_npz(PROCESADOS / "tfidf.npz")
         self.nombres = [normalizar(f["title"]) for f in filas]
+        self.nombres_de_relleno = frozenset(n for n in self.nombres if TITULO_DE_RELLENO.fullmatch(n))
         meta = json.loads((PROCESADOS / "modelo.json").read_text())
         if meta["firma"] != firma(filas) or self.matriz.shape[0] != len(filas):
             raise ValueError("El índice y el catálogo difieren. Ejecutar python -m analisis.modelo.")
 
     def recomendar(self, posicion):
-        return vecinos(self.matriz, self.nombres, posicion)
+        return vecinos(self.matriz, self.nombres, posicion, excluir=self.nombres_de_relleno)

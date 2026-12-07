@@ -63,11 +63,20 @@ class Consultas(unittest.TestCase):
 
     def test_recomendaciones_por_obra(self):
         r = self.cliente.get("/recomendacion/Dark").json()["resultados"]
-        self.assertEqual(len(r), 2)
+        ids = {("Netflix", 2020): "ns2328", ("Amazon Prime", 2018): "as6094"}
+        self.assertCountEqual([(f["plataforma"], f["anio"]) for f in r], ids.keys())
         for f in r:
-            titulos = {normalizar(t) for t in f["recomendaciones"]}
-            self.assertEqual(len(titulos), 5)
-            self.assertNotIn("dark", titulos)
+            identificador = ids[f["plataforma"], f["anio"]]
+            with self.subTest(id=identificador), patch.object(app.state.tmdb, "activo", False):
+                originales = f["recomendaciones"]
+                nombres = [normalizar(t) for t in originales]
+                self.assertEqual(len(nombres), 5)
+                self.assertEqual(len(set(nombres)), 5)
+                self.assertNotIn("dark", nombres)
+                for nombre in nombres:
+                    self.assertNotRegex(nombre, r"^(clip:\s*)?act\s+\d+\s*[-–]\s*series\s+\d+$")
+                ficha = self.cliente.get("/api/titulos/" + identificador).json()
+                self.assertEqual([t["title"] for t in ficha["recomendaciones"]], originales)
         self.assertNotEqual(r[0]["recomendaciones"], r[1]["recomendaciones"])
 
     def test_busqueda_sin_red(self):
