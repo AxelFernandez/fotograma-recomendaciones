@@ -238,7 +238,9 @@ En los endpoints por título se devuelven todas las coincidencias, con año y pl
 
 ## Rutas del frontend y publicación
 
-`GET /api/portada` devuelve la selección inicial. `GET /api/buscar?q=...&pagina=1` devuelve 12 resultados por página y el total de coincidencias. `GET /api/titulos/{id}` entrega la ficha y los cinco vecinos calculados por el modelo. `GET /api/titulos/{id}/tmdb` resuelve la parte visual de una tarjeta.
+`GET /api/portada` devuelve el destacado y sortea ocho títulos para **Explorar el catálogo** en cada carga. El sorteo recorre los nombres únicos de las cuatro plataformas, excluye el destacado y omite etiquetas de relleno como `ACT 2 - Series 8`. Si hay varias fichas del mismo nombre, se elige una al azar. Las cinco recomendaciones de cada ficha siguen el orden de similitud del modelo.
+
+`GET /api/buscar?q=...&pagina=1` devuelve 12 resultados por página y el total de coincidencias. `GET /api/titulos/{id}` entrega la ficha y los cinco vecinos calculados por el modelo. `GET /api/titulos/{id}/tmdb` resuelve la parte visual de una tarjeta.
 
 La producción se ejecuta en el plan Hobby de Vercel. La [aplicación](https://fotograma-recomendaciones.vercel.app/) y la [documentación de la API](https://fotograma-recomendaciones.vercel.app/docs) son de acceso público. Se verificaron por HTTP los siete endpoints y se probó en navegador la búsqueda de **Buscando a Nemo** con las cinco recomendaciones de su ficha.
 

@@ -1,4 +1,6 @@
 from collections import Counter, defaultdict
+from random import choice, sample
+import re
 from statistics import mean
 
 from fastapi import HTTPException
@@ -7,7 +9,7 @@ from .base import leer_catalogo, normalizar
 from .modelo import Modelo
 
 PORTADA = "ns341"
-SELECCION = ["hs763", "ds700", "ns8415", "hs391", "ns7508", "ds1378", "ns42", "ds1402"]
+TITULO_DE_RELLENO = re.compile(r"(?:clip:\s*)?act\s+\d+\s*[-–]\s*series\s+\d+")
 
 
 def ficha(fila):
@@ -37,6 +39,12 @@ class Catalogo:
             if f["date_added"]:
                 self.meses[f["mes"]] += 1
                 self.dias[f["dia"]] += 1
+        destacado = normalizar(self.obtener(PORTADA)["title"])
+        self.opciones_explorar = [filas for nombre, filas in self.titulos.items()
+                                  if nombre != destacado and not TITULO_DE_RELLENO.fullmatch(nombre)]
+
+    def explorar(self):
+        return [choice(filas) for filas in sample(self.opciones_explorar, 8)]
 
     def obtener(self, identificador):
         if identificador not in self.ids:

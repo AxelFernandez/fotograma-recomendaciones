@@ -1,17 +1,20 @@
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Query, Request, Response
 
 from .base import normalizar
-from .catalogo import PORTADA, SELECCION, ficha
+from .catalogo import PORTADA, ficha
 
 router = APIRouter(prefix="/api", tags=["Catálogo web"])
 
 
 @router.get("/portada")
-def portada(request: Request):
+def portada(request: Request, response: Response):
     c, tmdb = request.app.state.catalogo, request.app.state.tmdb
-    def tarjeta(i):
-        return {**ficha(c.obtener(i)), "tmdb": tmdb.semillas.get(i)}
-    return {"destacado": tarjeta(PORTADA), "seleccion": [tarjeta(i) for i in SELECCION]}
+    response.headers["Cache-Control"] = "no-store"
+
+    def tarjeta(fila):
+        return {**ficha(fila), "tmdb": tmdb.semillas.get(fila["id"])}
+
+    return {"destacado": tarjeta(c.obtener(PORTADA)), "seleccion": [tarjeta(f) for f in c.explorar()]}
 
 
 @router.get("/buscar")
