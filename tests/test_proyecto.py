@@ -18,22 +18,15 @@ class Consultas(unittest.TestCase):
     def tearDownClass(cls):
         cls.cliente.__exit__(None, None, None)
 
-    def test_portada_sortea_ocho_titulos_distintos_por_consulta(self):
-        opciones = app.state.catalogo.opciones_explorar
-        nombres = [normalizar(filas[0]["title"]) for filas in opciones]
-        self.assertEqual(len(nombres), len(set(nombres)))
-        self.assertNotIn("inception", nombres)
-        self.assertNotIn("act 2 - series 8", nombres)
-        self.assertNotIn("clip: act 2 - series 5", nombres)
-        with patch("app.catalogo.sample", side_effect=[opciones[:8], opciones[-8:]]) as sorteo:
-            for esperados in (nombres[:8], nombres[-8:]):
-                respuesta = self.cliente.get("/api/portada")
-                self.assertEqual(respuesta.headers["cache-control"], "no-store")
-                datos = respuesta.json()
-                self.assertEqual(datos["destacado"]["id"], "ns341")
-                self.assertEqual([normalizar(t["title"]) for t in datos["seleccion"]], esperados)
-            self.assertEqual(sorteo.call_count, 2)
-            sorteo.assert_called_with(opciones, 8)
+    def test_portada_conserva_la_seleccion_original_en_orden(self):
+        esperados = ["hs763", "ds700", "ns8415", "hs391", "ns7508", "ds1378", "ns42", "ds1402"]
+        for _ in range(2):
+            respuesta = self.cliente.get("/api/portada")
+            self.assertEqual(respuesta.status_code, 200)
+            datos = respuesta.json()
+            self.assertEqual(datos["destacado"]["id"], "ns341")
+            self.assertEqual([f["id"] for f in datos["seleccion"]], esperados)
+            self.assertTrue(all(f["tmdb"]["poster_local"] for f in datos["seleccion"]))
 
     def test_fechas(self):
         filas = app.state.catalogo.filas

@@ -101,7 +101,7 @@ Cada título recibe entre 54 y 125 votos. La mediana es 87 y el percentil 90 es 
 
 Scikit-learn transforma la descripción y las etiquetas de género en una matriz dispersa TF-IDF de **22.998 × 40.018**. El producto del vector de consulta normalizado con el índice devuelve la similitud del coseno. Se excluyen el nombre de la consulta y los nombres ya elegidos. Cada consulta usa un único vector de similitudes. Para títulos homónimos, la API devuelve cinco sugerencias por registro con año y plataforma. Las fichas del frontend usan el identificador del registro elegido.
 
-La portada y el recomendador excluyen como candidatos los 14 registros cuyo nombre completo sigue el patrón `ACT <número> - Series <número>`, con el prefijo opcional `Clip:`. Los registros se conservan en el catálogo para reproducir las estadísticas. El recomendador recorre el ranking hasta reunir cinco nombres válidos.
+El recomendador excluye como candidatos los 14 registros cuyo nombre completo sigue el patrón `ACT <número> - Series <número>`, con el prefijo opcional `Clip:`. Los registros se conservan en el catálogo para reproducir las estadísticas. El recomendador recorre el ranking hasta reunir cinco nombres válidos.
 
 Se repitió la evaluación con los mismos 200 registros elegidos con semilla 42, cinco recomendaciones por registro y 1.000 pares por método. Las dos columnas centrales muestran la proporción de sugerencias que comparten al menos un género con la obra consultada.
 
@@ -262,7 +262,7 @@ En los endpoints por título se devuelven todas las coincidencias, con año y pl
 
 ## Rutas del frontend y publicación
 
-`GET /api/portada` devuelve el destacado y sortea ocho títulos para **Explorar el catálogo** en cada carga. El sorteo recorre los nombres únicos de las cuatro plataformas, excluye el destacado y omite etiquetas de relleno como `ACT 2 - Series 8`. Si hay varias fichas del mismo nombre, se elige una al azar. Las cinco recomendaciones de cada ficha siguen el orden de similitud del modelo.
+`GET /api/portada` devuelve *Origen* como destacado y los ocho títulos fijos de **Explorar el catálogo**, siempre en el mismo orden y con sus carátulas guardadas en el proyecto.
 
 `GET /api/buscar?q=...&pagina=1` devuelve 12 resultados por página y el total de coincidencias. `GET /api/titulos/{id}` entrega la ficha y los cinco vecinos calculados por el modelo. `GET /api/titulos/{id}/tmdb` resuelve la parte visual de una tarjeta.
 

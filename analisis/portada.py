@@ -5,10 +5,8 @@ import httpx
 from dotenv import load_dotenv
 
 from app.base import ROOT
-from app.catalogo import PORTADA, Catalogo
+from app.catalogo import PORTADA, SELECCION, Catalogo
 from app.tmdb import SEMILLAS, TMDB
-
-MUESTRA_SIN_CONEXION = ["hs763", "ds700", "ns8415", "hs391", "ns7508", "ds1378", "ns42", "ds1402"]
 
 
 def ejecutar():
@@ -20,13 +18,13 @@ def ejecutar():
     c = Catalogo()
     assets = ROOT / "frontend" / "assets" / "portada"
     assets.mkdir(exist_ok=True)
-    seleccion = [PORTADA, *MUESTRA_SIN_CONEXION, *(f["id"] for f in c.similares(c.obtener(PORTADA)))]
+    seleccion = [PORTADA, *SELECCION, *(f["id"] for f in c.similares(c.obtener(PORTADA)))]
     fichas = {}
     with origen.http, httpx.Client(timeout=12) as imagenes:
         for id_ in dict.fromkeys(seleccion):
             info = origen.ficha(c.obtener(id_))
             if not info:
-                if id_ in [PORTADA, *MUESTRA_SIN_CONEXION]:
+                if id_ in [PORTADA, *SELECCION]:
                     raise RuntimeError(f"No se pudo resolver {id_} en TMDB.")
                 continue
             for campo in (["poster", "fondo"] if id_ == PORTADA else ["poster"]):
