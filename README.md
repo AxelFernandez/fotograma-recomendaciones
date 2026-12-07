@@ -2,7 +2,9 @@
 
 Proyecto final de Ingeniería de Datos y Sistema de Recomendación. La aplicación reúne los catálogos históricos de Netflix, Amazon Prime, Hulu y Disney+. Permite buscar una película o serie, consultar su ficha y descubrir cinco títulos con contenido similar. El ranking se calcula con los datos entregados por la cátedra. TMDB aporta títulos en español, sinopsis y carátulas.
 
-## Abrir la aplicación
+[Abrir Fotograma](https://fotograma-recomendaciones.vercel.app/) · [Probar la API en Swagger](https://fotograma-recomendaciones.vercel.app/docs)
+
+## Ejecutar en local
 
 Se verificó con Python 3.12.13. Desde la raíz del repositorio, en macOS o Linux:
 
@@ -238,4 +240,12 @@ En los endpoints por título se devuelven todas las coincidencias, con año y pl
 
 `GET /api/portada` devuelve la selección inicial. `GET /api/buscar?q=...&pagina=1` devuelve 12 resultados por página y el total de coincidencias. `GET /api/titulos/{id}` entrega la ficha y los cinco vecinos calculados por el modelo. `GET /api/titulos/{id}/tmdb` resuelve la parte visual de una tarjeta.
 
-El código, los notebooks y los datos procesados están disponibles en el [repositorio público de GitHub](https://github.com/AxelFernandez/fotograma-recomendaciones). El archivo `render.yaml` permite desplegar el repositorio como Web Service en Render. Configurá `TMDB_READ_TOKEN` como secreto del servicio para activar la búsqueda externa. El despliegue instala `requirements.txt` e inicia un único proceso de Uvicorn. Comprobá el catálogo y `/docs` en la URL pública antes de incorporarla a la entrega. [Guía oficial de Render para FastAPI](https://render.com/docs/deploy-fastapi).
+La producción se ejecuta en el plan Hobby de Vercel. La [aplicación](https://fotograma-recomendaciones.vercel.app/) y la [documentación de la API](https://fotograma-recomendaciones.vercel.app/docs) son de acceso público. Se verificaron por HTTP los siete endpoints y se probó en navegador la búsqueda de **Buscando a Nemo** con las cinco recomendaciones de su ficha.
+
+El código, los notebooks ejecutados y los datos procesados están en el [repositorio de GitHub](https://github.com/AxelFernandez/fotograma-recomendaciones). La publicación se realizó desde una exportación limpia de `main` con la CLI de Vercel. Las actualizaciones del sitio se despliegan manualmente después de subir los cambios a GitHub:
+
+```bash
+vercel deploy --prod --scope axel-fernandezs-projects --project fotograma-recomendaciones
+```
+
+El token de lectura de TMDB está configurado como variable sensible del proyecto únicamente en el entorno de producción. El archivo `.vercelignore` excluye los archivos de credenciales, el entorno virtual y los datos originales. Para usar Render como alojamiento alternativo, el repositorio incluye `render.yaml`.
