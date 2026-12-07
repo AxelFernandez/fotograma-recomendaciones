@@ -125,5 +125,32 @@
     "fondo": "https://image.tmdb.org/t/p/w1280/1f7kMbB84GYUIzyLBp25mQMAvEU.jpg",
     "url": "https://www.themoviedb.org/movie/531306",
     "poster_local": "/static/assets/portada/ns3799-poster.jpg"
+  },
+  "as8573": {
+    "tmdb_id": 902,
+    "titulo": "La ciudad de los niños perdidos",
+    "sinopsis": "Sobre una plataforma marina perdida en la niebla, el malvado Krank envejece prematuramente, pues carece de una cualidad esencial: la facultad de soñar. Por esta razón, rapta a los niños de la ciudad para robarles sus sueños. Sus compañeros de infortunio son: Irvin, un cerebro que flota dentro de un acuario, la señorita Bismuth y una banda de clónicos. Al otro lado de la niebla, en la ciudad portuaria, se encuentra One, una fuerza de la naturaleza ingenua, pero extraordinariamente valiente, que busca a su hermano pequeño desaparecido.",
+    "poster": "https://image.tmdb.org/t/p/w342/gZWry2QAKoDCUw965vomZAzIN0b.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/yDjsUoEANHggKFabkAyTu3Y9j4N.jpg",
+    "url": "https://www.themoviedb.org/movie/902",
+    "poster_local": "/static/assets/portada/as8573-poster.jpg"
+  },
+  "hs156": {
+    "tmdb_id": 64635,
+    "titulo": "Desafío total",
+    "sinopsis": "Rekall es una empresa que puede convertir los sueños en recuerdos reales, haciendo que la frontera entre realidad y memoria se difumine. Para Douglas Quaid la idea de hacer un viaje mental que le proporcione recuerdos de una vida como superespía puede ser la solución perfecta para contrarrestar su frustrante vida. Lo malo es que el proceso sale mal, y Quaid se convierte en un hombre perseguido por los agentes de un estado totalitario. En su huida, se asocia con una combatiente rebelde con el fin de encontrar al cabecilla de la resistencia clandestina. Mientras el destino del mundo pende de un hilo, Quaid descubre su verdadera identidad y su verdadero destino. Se inspira en el cuento \"Podemos recordar por usted al por mayor\" de Philip K. Dick.",
+    "poster": "https://image.tmdb.org/t/p/w342/vX5aHvyyRgyjrSNnBRWuSfPcjOQ.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/uBHeAB2Ug9ELBzkMyls8CUjzn4i.jpg",
+    "url": "https://www.themoviedb.org/movie/64635",
+    "poster_local": "/static/assets/portada/hs156-poster.jpg"
+  },
+  "ns7284": {
+    "tmdb_id": 466438,
+    "titulo": "鲛珠传",
+    "sinopsis": "En la ciudad de Uranopolis vive la Tribu Alada, una raza capaz de volar. Pero después de perder una batalla frente a los humanos, poco a poco van perdiendo su capacidad de volar. Xue Lie, un descendiente de la realeza de la Tribu Alada, empieza a buscar las Perlas Naga para destruir a la Tribu Humana y así vengar la muerte de su gente.",
+    "poster": "https://image.tmdb.org/t/p/w342/h6OYR49iDjHthpkYwe5k6qowp2q.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/vpqV5Kb5kqdxbMjS2yKY3sRpfqP.jpg",
+    "url": "https://www.themoviedb.org/movie/466438",
+    "poster_local": "/static/assets/portada/ns7284-poster.jpg"
   }
 }

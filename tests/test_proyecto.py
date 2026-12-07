@@ -80,6 +80,31 @@ class Consultas(unittest.TestCase):
             self.assertEqual(local["resultados"][0]["id"], "ns341")
             self.assertIsNone(self.cliente.get("/api/titulos/ds890/tmdb").json()["tmdb"])
 
+    def test_el_ranking_respeta_formato_y_omite_copias_y_registros_de_prueba(self):
+        catalogo = app.state.catalogo
+        for origen, excluidos in {
+            "as6094": {"as2323", "ns1182"},  # Dark y las dos series que coincidían por vocabulario
+            "ds700": {"ds701", "as9463"},   # Coco, su doblaje y un clip de prueba
+            "ds1378": {"as6419"},           # Toy Story y un registro de onboarding
+            "hs763": {"hs2072"},            # La llegada y Empire
+        }.items():
+            with self.subTest(origen=origen):
+                fila = catalogo.obtener(origen)
+                similares = catalogo.similares(fila)
+                self.assertEqual(len(similares), 5)
+                self.assertTrue(all(f["type"] == fila["type"] for f in similares))
+                self.assertTrue(excluidos.isdisjoint(f["id"] for f in similares))
+        self.assertIn("clip: act 5 - title 5", catalogo.modelo.nombres_de_relleno)
+        self.assertIn("series before 1c onboarding - 2", catalogo.modelo.nombres_de_relleno)
+        self.assertNotIn("dummy", catalogo.modelo.nombres_de_relleno)
+
+    def test_recupera_peliculas_de_la_misma_saga(self):
+        catalogo = app.state.catalogo
+        for origen, secuelas in [("ns8415", {"ns8416", "ns8417"}), ("ds1378", {"ds1379", "ds1380", "ds627"})]:
+            with self.subTest(origen=origen):
+                sugeridos = catalogo.similares(catalogo.obtener(origen))
+                self.assertTrue(secuelas.intersection(f["id"] for f in sugeridos))
+
 
 class Proveedor(unittest.TestCase):
     def test_traduccion_por_identificador(self):

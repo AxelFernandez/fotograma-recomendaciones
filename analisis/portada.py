@@ -12,6 +12,7 @@ from app.tmdb import SEMILLAS, TMDB
 def ejecutar():
     load_dotenv(ROOT / ".env")
     origen = TMDB()
+    fichas = origen.semillas.copy()
     origen.semillas.clear()
     if not origen.activo:
         raise SystemExit("Configurar TMDB_READ_TOKEN o TMDB_API_KEY antes de actualizar la portada.")
@@ -19,7 +20,6 @@ def ejecutar():
     assets = ROOT / "frontend" / "assets" / "portada"
     assets.mkdir(exist_ok=True)
     seleccion = [PORTADA, *SELECCION, *(f["id"] for f in c.similares(c.obtener(PORTADA)))]
-    fichas = {}
     with origen.http, httpx.Client(timeout=12) as imagenes:
         for id_ in dict.fromkeys(seleccion):
             info = origen.ficha(c.obtener(id_))

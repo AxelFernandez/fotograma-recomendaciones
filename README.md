@@ -1,6 +1,6 @@
 # Fotograma
 
-Proyecto final de Ingeniería de Datos y Sistema de Recomendación. La aplicación reúne los catálogos históricos de Netflix, Amazon Prime, Hulu y Disney+. Permite buscar una película o serie, consultar su ficha y descubrir cinco títulos con contenido similar. El ranking se calcula con los datos entregados por la cátedra. TMDB aporta títulos en español, sinopsis y carátulas.
+Proyecto final de Ingeniería de Datos y Sistema de Recomendación. La aplicación reúne los catálogos históricos de Netflix, Amazon Prime, Hulu y Disney+. Permite buscar una película o serie, consultar su ficha y descubrir cinco títulos con contenido similar. El ranking compara el contenido de las obras del catálogo de la cátedra. TMDB aporta títulos en español, sinopsis y carátulas.
 
 [Abrir Fotograma](https://fotograma-recomendaciones.vercel.app/) · [Probar la API en Swagger](https://fotograma-recomendaciones.vercel.app/docs)
 
@@ -10,7 +10,7 @@ Proyecto final de Ingeniería de Datos y Sistema de Recomendación. La aplicaci�
 |---|---|---|
 | [ETL](notebooks/01_ETL.ipynb) | Unir cuatro catálogos, depurar las valoraciones y calcular votos y promedios por título | Python 3.12, pandas |
 | [Análisis exploratorio](notebooks/02_EDA.ipynb) | Medir faltantes por plataforma, estudiar duraciones y votos, y justificar el umbral de 100 votos | Jupyter, pandas, Matplotlib, Seaborn y WordCloud |
-| [Recomendación](notebooks/03_recomendacion.ipynb) | Construir el índice de contenido, comparar tres métodos y comprobar el efecto de excluir el relleno | scikit-learn, NumPy y matrices dispersas de SciPy |
+| [Recomendación](notebooks/03_recomendacion.ipynb) | Representar tramas y géneros, comparar cuatro métodos y comprobar la recuperación de secuelas | MiniLM, ONNX Runtime, scikit-learn, NumPy y SciPy |
 | API y catálogo web | Servir las consultas, la búsqueda y las fichas. Enriquecer los datos con TMDB desde el servidor | FastAPI, Uvicorn, HTTPX, HTML, CSS y JavaScript |
 | Pruebas y publicación | Verificar consultas y publicar código, notebooks y demo | unittest, FastAPI TestClient, GitHub y Vercel |
 
@@ -43,7 +43,7 @@ La portada conserva una pequeña selección de metadatos e imágenes para la dem
 |---|---|
 | `main.py`, `app/` | FastAPI, consultas, búsqueda, modelo e integración con TMDB |
 | `frontend/` | Interfaz, páginas del catálogo, módulos JavaScript y recursos |
-| `datos/procesados/` | Catálogo CSV comprimido, matriz TF-IDF dispersa, firma del catálogo y muestra de TMDB |
+| `datos/procesados/` | Catálogo CSV comprimido, matriz TF-IDF y géneros, vectores de sinopsis, firma del catálogo y muestra de TMDB |
 | `analisis/` | Transformaciones y construcción reproducible del índice |
 | `notebooks/` | Tres notebooks ejecutados con sus tablas, gráficos y conclusiones |
 | `tests/` | Pruebas de consultas, títulos homónimos, umbral, recomendaciones y fallas del proveedor |
@@ -68,7 +68,7 @@ Para reproducir las salidas y los gráficos, ejecutar desde la raíz:
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_ETL.ipynb notebooks/02_EDA.ipynb notebooks/03_recomendacion.ipynb
 ```
 
-El primer notebook regenera el catálogo y el tercero regenera el índice. Reiniciá Uvicorn después de reconstruirlos. La API verifica la firma de los textos y su orden antes de usar la matriz.
+El primer notebook regenera el catálogo. El tercero evalúa los índices incluidos en el repositorio. Para reconstruirlos, `python -m analisis.modelo` descarga el codificador público y calcula los vectores en CPU. El servidor carga los índices ya calculados y comprueba la firma de los textos y su orden. Reiniciá Uvicorn después de reconstruirlos.
 
 ## ETL y cobertura
 
@@ -87,7 +87,7 @@ El primer notebook regenera el catálogo y el tercero regenera el índice. Reini
 - Director, elenco, país y géneros se representan como listas. Una lista vacía señala falta de información. Las búsquedas de personas comparan nombres completos normalizados.
 - La fecha de incorporación, duración, clasificación por edad y descripción pueden ser nulas. Las consultas por mes o día excluyen fechas desconocidas. El año de estreno procede de `release_year`. Las unidades de duración se conservan como minutos o temporadas. Las anomalías ajenas a la corrección de Hulu permanecen visibles en el EDA.
 - Se conserva la valoración más reciente de cada usuario por título. Si hay empate de fecha, prevalece la última fila de origen, leyendo primero rating1 y luego rating2. La cantidad y el promedio se calculan después de depurar. Para un eventual título sin votos, se usarían cantidad cero y promedio nulo.
-- La API carga una vez los agregados, los índices de búsqueda y la representación TF-IDF. Los archivos individuales de valoraciones solo se usan en el análisis.
+- La API carga una vez los agregados, los índices de búsqueda y los dos índices de recomendación. Los archivos individuales de valoraciones solo se usan en el análisis.
 
 ## Qué mostró el EDA
 
@@ -99,31 +99,36 @@ Cada título recibe entre 54 y 125 votos. La mediana es 87 y el percentil 90 es 
 
 ## Modelo de recomendación
 
-Scikit-learn transforma la descripción y las etiquetas de género en una matriz dispersa TF-IDF de **22.998 × 40.018**. El producto del vector de consulta normalizado con el índice devuelve la similitud del coseno. Se excluyen el nombre de la consulta y los nombres ya elegidos. Cada consulta usa un único vector de similitudes. Para títulos homónimos, la API devuelve cinco sugerencias por registro con año y plataforma. Las fichas del frontend usan el identificador del registro elegido.
+El puntaje combina tres señales de contenido. El **65 %** corresponde a la similitud semántica entre las sinopsis de ambas obras, el **20 %** a los géneros temáticos y el **15 %** al TF-IDF de palabras y pares de palabras del título y la sinopsis. Los tres componentes usan el coseno. Por ejemplo, las etiquetas *Suspense* y *Thrillers* se comparan como el mismo género. Términos de distribución como *International TV Shows* se descartan del componente de géneros.
 
-El recomendador excluye como candidatos los 14 registros cuyo nombre completo sigue el patrón `ACT <número> - Series <número>`, con el prefijo opcional `Clip:`. Los registros se conservan en el catálogo para reproducir las estadísticas. El recomendador recorre el ranking hasta reunir cinco nombres válidos.
+Para la parte semántica se usa un codificador en inglés que genera 384 números por obra. El cálculo se hace una vez, localmente, con una versión fijada del modelo. El codificador usa el título como alternativa cuando falta la sinopsis. En las sinopsis se quitan los paréntesis usados habitualmente para créditos y se atenúan posesivos de nombres de pila frecuentes en el elenco. La API compara el vector de la consulta con los 22.998 vectores ya calculados. Las valoraciones de usuarios alimentan las consultas estadísticas. [Ficha técnica de MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41).
 
-Se repitió la evaluación con los mismos 200 registros elegidos con semilla 42, cinco recomendaciones por registro y 1.000 pares por método. Las dos columnas centrales muestran la proporción de sugerencias que comparten al menos un género con la obra consultada.
+Cada ficha recupera cinco títulos del mismo formato. Se distingue el documental del resto y se usan etiquetas de público y clasificación por edad para evitar cruces evidentes con contenido infantil. Se omiten 34 registros técnicos del catálogo, variantes de idioma identificables de una misma obra y sinopsis idénticas de al menos 40 caracteres. Los registros originales se conservan en el ETL para reproducir las estadísticas.
 
-| Método | Antes | Con filtro | Sugerencias de relleno antes → después |
-|---|---:|---:|---:|
-| Cinco títulos al azar | 11,9 % | 12,0 % | 2 → 0 |
-| TF-IDF de la descripción | 29,4 % | 29,4 % | 0 → 0 |
-| TF-IDF de descripción y géneros (publicado) | 50,9 % | **55,8 %** | **78 → 0** |
+### Evaluación
 
-Antes del filtro, 19 de las 200 consultas recibían al menos una sugerencia de relleno. Al reemplazar esas posiciones por los siguientes títulos del ranking, los pares con género compartido pasaron de 509 a 558. El género forma parte del texto del último modelo y de la propia métrica. El resultado mide coincidencia temática según las etiquetas del catálogo. Para medir satisfacción harían falta evaluaciones de espectadores. Se eligió el enfoque por contenido porque permite recomendar por título y explicar el orden a partir de la sinopsis y los géneros. Las valoraciones se usan para las estadísticas de la API.
+Se usaron 200 registros sorteados con semilla 42 y cinco sugerencias por registro. Las proporciones se calculan sobre los mismos 1.000 pares por método. Los conteos de relleno usan los 34 registros técnicos identificados en la revisión.
+
+| Método | Comparten género original | Comparten género temático | Cruces película/serie | Sugerencias de relleno |
+|---|---:|---:|---:|---:|
+| Azar | 12,0 % | 26,0 % | 426 | 1 |
+| Solo descripción | 29,4 % | 46,4 % | 330 | 0 |
+| Modelo anterior | 55,8 % | 64,8 % | 235 | 8 |
+| Modelo publicado | 72,7 % | 97,6 % | 0 | 0 |
+
+Las etiquetas originales permiten comparar con la consigna. La columna temática agrupa equivalencias, por ejemplo *Drama* y *TV Dramas*. Ambas medidas favorecen a los modelos que incorporan géneros. En una comprobación adicional de nueve películas con secuelas disponibles, el modelo recuperó al menos una de las secuelas de largometraje entre las cinco sugerencias en **9 de 9** casos, frente a 8 de 9 antes. La calidad de la sinopsis de origen condiciona el orden. Una descripción muy corta puede acercar obras de tema amplio. Medir satisfacción requeriría valoraciones de los espectadores sobre las sugerencias. [Notebook con la muestra y los casos](notebooks/03_recomendacion.ipynb).
 
 ### Caso de prueba · Dark
 
-La búsqueda exacta encuentra dos obras. El año mostrado es el que figura en el catálogo de origen. Antes del filtro, las cinco posiciones de la serie de Netflix mostraban etiquetas como `Clip: ACT 2 - Series 5`. La película de Amazon Prime ya devolvía cinco títulos válidos. [Consultar ambas listas en la API](https://fotograma-recomendaciones.vercel.app/recomendacion/Dark).
+El catálogo contiene dos obras con ese nombre. En la versión anterior, la película sugería la serie infantil *Go Go Babies in Car City* por las palabras *Sunny*, *car* y *meet*. La tabla muestra el nuevo orden a partir de la descripción y los géneros de cada ficha. Los años corresponden a los registros históricos. [Consultar ambas listas en la API](https://fotograma-recomendaciones.vercel.app/recomendacion/Dark).
 
 | Puesto | [Serie de Netflix · 2020](https://fotograma-recomendaciones.vercel.app/titulo/ns2328) | [Película de Amazon Prime · 2018](https://fotograma-recomendaciones.vercel.app/titulo/as6094) |
 |---:|---|---|
-| 1 | Who Killed Sara? | Like Blood |
-| 2 | THE STRANGER | Jiu Jitsu |
-| 3 | Altered Carbon | Go Go Babies in Car City |
-| 4 | Love Rain | Country Comfort |
-| 5 | Teresa | Fragmented |
+| 1 | The Sinner | War Path |
+| 2 | The Victims' Game | A Man Possessed |
+| 3 | Three Days of Christmas | Assault on Wall Street |
+| 4 | Holiday Secrets | Trying Grace |
+| 5 | Invisible City | Grand Isle |
 
 ## Consultas verificadas
 
@@ -247,11 +252,11 @@ En los endpoints por título se devuelven todas las coincidencias, con año y pl
       "anio": 2010,
       "plataforma": "Netflix",
       "recomendaciones": [
-        "Rememory",
-        "Apollo 18",
-        "Lucid Dream",
-        "Skyline",
-        "Rim of the World"
+        "Total Recall",
+        "Legend of the Naga Pearls",
+        "The City of Lost Children",
+        "He Who Lives In Hidden Lakes",
+        "Extracted"
       ]
     }
   ]
@@ -272,7 +277,7 @@ Los enlaces abren el JSON completo. Para reproducir el extracto de cada respuest
 |---|---|---|
 | [Portada](https://fotograma-recomendaciones.vercel.app/api/portada) | `{destacado: .destacado.id, cantidad: (.seleccion \| length)}` | `{"destacado":"ns341","cantidad":8}` |
 | [Buscar «Buscando a Nemo», página 1](https://fotograma-recomendaciones.vercel.app/api/buscar?q=Buscando%20a%20Nemo&pagina=1) | `{total, ids: [.resultados[].id]}` | `{"total":2,"ids":["ds890","ds889"]}` |
-| [Ficha de Dark de Netflix](https://fotograma-recomendaciones.vercel.app/api/titulos/ns2328) | `{id, recomendaciones: [.recomendaciones[].id]}` | `{"id":"ns2328","recomendaciones":["ns870","ns2980","ns2875","ns7349","ns8166"]}` |
+| [Ficha de Dark de Netflix](https://fotograma-recomendaciones.vercel.app/api/titulos/ns2328) | `{id, recomendaciones: [.recomendaciones[].id]}` | `{"id":"ns2328","recomendaciones":["ns1336","ns2604","ns3177","ns3253","ns1340"]}` |
 | [Ficha TMDB de Finding Nemo](https://fotograma-recomendaciones.vercel.app/api/titulos/ds890/tmdb) | `.tmdb \| {tmdb_id, titulo}` | `{"tmdb_id":12,"titulo":"Buscando a Nemo"}` |
 
 La producción se ejecuta en el plan Hobby de Vercel. La [aplicación](https://fotograma-recomendaciones.vercel.app/) y la [documentación de la API](https://fotograma-recomendaciones.vercel.app/docs) son de acceso público. Se verificaron por HTTP los siete endpoints y se probó en navegador la búsqueda de **Buscando a Nemo** con las cinco recomendaciones de su ficha.
