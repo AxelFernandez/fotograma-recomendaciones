@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191b1a"><title>Fotograma · Catálogo</title>
+  <link rel="icon" href="/static/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/catalogo.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="marca" href="/"><img src="/static/assets/icon.svg" width="36" height="36" alt="">Fotograma</a>
+    <nav aria-label="Principal"><a href="/">Catálogo</a><a href="/docs">API ↗</a></nav>
+    <form action="/buscar" role="search"><span class="lupa" aria-hidden="true"></span>
+      <input name="q" aria-label="Buscar película o serie" placeholder="Buscar película o serie" maxlength="120" required autocomplete="off">
+      <button aria-label="Buscar" type="submit">↵</button>
+    </form>
+  </div></header>
+  <main id="app" aria-busy="true"><p class="estado" role="status">Cargando catálogo…</p></main>
+  <footer><details><summary>Créditos</summary><div class="creditos"><a href="https://www.themoviedb.org"><img src="/static/assets/tmdb.svg" width="90" alt="TMDB"></a><p lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></details></footer>
+</body></html>

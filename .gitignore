@@ -1,0 +1,8 @@
+.venv/
+.env
+.env.*
+!.env.example
+datos/originales/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

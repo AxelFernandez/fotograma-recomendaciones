@@ -1,0 +1,129 @@
+{
+  "ns341": {
+    "tmdb_id": 27205,
+    "titulo": "Origen",
+    "sinopsis": "Dom Cobb es un ladrón hábil, el mejor de todos, especializado en el peligroso arte de extracción: el robo de secretos valiosos desde las profundidades del subconsciente durante el estado de sueño cuando la mente está más vulnerable. Esta habilidad excepcional de Cobb le ha hecho un jugador codiciado en el traicionero nuevo mundo de espionaje corporativo, pero al mismo tiempo, le ha convertido en un fugitivo internacional y ha tenido que sacrificar todo que le importaba. Ahora a Cobb se le ofrece una oportunidad para redimirse. Con un último trabajo podría recuperar su vida anterior, pero solamente si logra lo imposible.",
+    "poster": "https://image.tmdb.org/t/p/w342/tXQvtRWfkUUnWJAn2tN3jERIUG.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+    "url": "https://www.themoviedb.org/movie/27205",
+    "poster_local": "/static/assets/portada/ns341-poster.jpg",
+    "fondo_local": "/static/assets/portada/ns341-fondo.jpg"
+  },
+  "hs763": {
+    "tmdb_id": 329865,
+    "titulo": "La llegada",
+    "sinopsis": "Unas misteriosas naves espaciales aterrizan por todo el mundo. Un equipo, liderado por la lingüista Louise Banks, intenta descifrar el motivo de su visita. A medida que la humanidad se tambalea al borde de la guerra, Louise y su equipo luchan contra el tiempo, llegando a poner en peligro su vida y, muy posiblemente, la del resto de la humanidad.",
+    "poster": "https://image.tmdb.org/t/p/w342/tbVITeytclB4JKx2LxxasrCCmZx.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
+    "url": "https://www.themoviedb.org/movie/329865",
+    "poster_local": "/static/assets/portada/hs763-poster.jpg"
+  },
+  "ds700": {
+    "tmdb_id": 354912,
+    "titulo": "Coco",
+    "sinopsis": "Un joven aspirante a músico llamado Miguel se embarca en un viaje extraordinario a la mágica tierra de sus ancestros. Allí, el encantador embaucador Héctor se convierte en su inesperado amigo y le ayuda a descubrir los misterios detrás de las historias y tradiciones de su familia.",
+    "poster": "https://image.tmdb.org/t/p/w342/vwsFGblLYxWBNjg9pdWN1Mm5YfW.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/g7CHF8gTLGooTbP4GznIGwaqAGL.jpg",
+    "url": "https://www.themoviedb.org/movie/354912",
+    "poster_local": "/static/assets/portada/ds700-poster.jpg"
+  },
+  "ns8415": {
+    "tmdb_id": 603,
+    "titulo": "Matrix",
+    "sinopsis": "Thomas Anderson lleva una doble vida: por el día es programador en una importante empresa de software, y por la noche un hacker informático llamado Neo. Su vida no volverá a ser igual cuando unos misteriosos personajes le inviten a descubrir la respuesta a la pregunta que no le deja dormir: ¿qué es Matrix?",
+    "poster": "https://image.tmdb.org/t/p/w342/8rT9kG2EYkZpJmYCuTJNnPDEube.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+    "url": "https://www.themoviedb.org/movie/603",
+    "poster_local": "/static/assets/portada/ns8415-poster.jpg"
+  },
+  "hs391": {
+    "tmdb_id": 44214,
+    "titulo": "Cisne negro",
+    "sinopsis": "Nina, una brillante bailarina que forma parte de una compañía de ballet de Nueva York, vive completamente absorbida por la danza. La presión de su controladora madre, la rivalidad con su compañera Lily y las exigencias del severo director se irán incrementando a medida que se acerca el día del estreno. Esta tensión provoca en Nina un agotamiento nervioso y una confusión mental que la incapacitan para distinguir entre realidad y ficción.",
+    "poster": "https://image.tmdb.org/t/p/w342/dZucAEc4JNsO6z4fvvunXgLe3b8.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/eDLp4uFdqP1gpy9oMrutwH6Q64I.jpg",
+    "url": "https://www.themoviedb.org/movie/44214",
+    "poster_local": "/static/assets/portada/hs391-poster.jpg"
+  },
+  "ns7508": {
+    "tmdb_id": 376867,
+    "titulo": "Moonlight",
+    "sinopsis": "Chiron es un joven afroamericano con una difícil infancia y adolescencia, que crece en una zona conflictiva de Miami. A medida que pasan los años, el joven se descubre a sí mismo intentando sobrevivir en diferentes situaciones. Durante todo ese tiempo, Chirón tendrá que hacer frente a la drogadicción de su madre y al violento ambiente de su colegio y su barrio.",
+    "poster": "https://image.tmdb.org/t/p/w342/4911T5FbJ9eD2Faz5Z8cT3SUhU3.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/jm1oD3eB08LImSwL1LrzF9AJQ5b.jpg",
+    "url": "https://www.themoviedb.org/movie/376867",
+    "poster_local": "/static/assets/portada/ns7508-poster.jpg"
+  },
+  "ds1378": {
+    "tmdb_id": 862,
+    "titulo": "Toy Story",
+    "sinopsis": "Los juguetes de Andy, un niño de seis años, temen que haya llegado su hora y que un nuevo regalo de cumpleaños les sustituya en el corazón de su dueño. Woody, un vaquero que ha sido hasta ahora el juguete favorito de Andy, trata de tranquilizarlos hasta que aparece Buzz Lightyear, un héroe espacial dotado de todo tipo de avances tecnológicos. Woody es relegado a un segundo plano, pero su constante rivalidad se transformará en una gran amistad cuando ambos se pierden en la ciudad sin saber cómo volver a casa.",
+    "poster": "https://image.tmdb.org/t/p/w342/jvn7wy3RSNEXnFSXLpH2of2LcV6.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/8AqWECiUHnz1Crj69uB9vhiK9Le.jpg",
+    "url": "https://www.themoviedb.org/movie/862",
+    "poster_local": "/static/assets/portada/ds1378-poster.jpg"
+  },
+  "ns42": {
+    "tmdb_id": 578,
+    "titulo": "Tiburón",
+    "sinopsis": "En la costa de un pequeño pueblo del Este de Estados Unidos, un enorme tiburón ataca a varias personas. Temiendo las fatales consecuencias que esto puede provocar en el negocio turístico, el alcalde se niega a cerrar las playas y a difundir la noticia. Pero un nuevo ataque del tiburón, en la propia playa, termina con la vida de otro bañista. El terror se ha hecho público, así que un veterano cazador de tiburones, un científico y el jefe de la policía local se unen para dar caza al temible escualo...",
+    "poster": "https://image.tmdb.org/t/p/w342/aCqHb3eFQV8raX30OfGurqPlpjh.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/i1yf91svRHX45l9BXL8rVFzLoPH.jpg",
+    "url": "https://www.themoviedb.org/movie/578",
+    "poster_local": "/static/assets/portada/ns42-poster.jpg"
+  },
+  "ds1402": {
+    "tmdb_id": 10681,
+    "titulo": "WALL·E: Batallón de limpieza",
+    "sinopsis": "En el año 2800, en un planeta Tierra devastado y sin vida, tras cientos de solitarios años haciendo aquello para lo que fue construido -limpiar el planeta de basura- el pequeño robot WALL•E descubre una nueva misión en su vida cuando se encuentra con una moderna y lustrosa robot exploradora llamada EVE. Ambos viajarán a lo largo de la galaxia y vivirán una emocionante e inolvidable aventura.",
+    "poster": "https://image.tmdb.org/t/p/w342/5CXpoYB2YAZRPBcv9pjkgR6tZ0X.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg",
+    "url": "https://www.themoviedb.org/movie/10681",
+    "poster_local": "/static/assets/portada/ds1402-poster.jpg"
+  },
+  "ns7856": {
+    "tmdb_id": 395814,
+    "titulo": "Rememory",
+    "sinopsis": "Gordon Dunn, un pionero y afamado científico, es encontrado muerto justo después de revelar su nuevo trabajo: una máquina capaz de extraer, grabar y reproducir las emociones de las personas.",
+    "poster": "https://image.tmdb.org/t/p/w342/gDtnR2IEnxMN9q24irkN52hHBpU.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/3vSrGsnMjzAycIU80udh7NFAJkP.jpg",
+    "url": "https://www.themoviedb.org/movie/395814",
+    "poster_local": "/static/assets/portada/ns7856-poster.jpg"
+  },
+  "ns6181": {
+    "tmdb_id": 50357,
+    "titulo": "Apollo 18",
+    "sinopsis": "A modo de falso documental, revela la \"verdadera\" historia de la última misión secreta de la NASA en la luna, el Apollo 18, lanzado en diciembre de 1972. El terrorífico contenido de estas grabaciones muestra la verdadera razón por la que el hombre nunca ha vuelto a la Luna",
+    "poster": "https://image.tmdb.org/t/p/w342/nSo5q95JVDC3KK3iBYlXsBXcO0I.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/4HAF3vOCHnCwLD2jLS6MN57HQ2n.jpg",
+    "url": "https://www.themoviedb.org/movie/50357",
+    "poster_local": "/static/assets/portada/ns6181-poster.jpg"
+  },
+  "ns5447": {
+    "tmdb_id": 436994,
+    "titulo": "Sueño lúcido",
+    "sinopsis": "Dae Ho (Ko Soo) es un periodista de investigación que trata de buscar el paradero de su hijo, que fue secuestrado hace tres años. Con la ayuda del detective Bang Sub (Sul Kyung-Gu) y de una amiga psiquiatra llamada So Hyun (Kang Hye-Jung), Dae Ho tratará de rastrear a su hijo con el uso de técnicas lúcidas del sueño e intentar encontrar pistas sobre el secuestro.",
+    "poster": "https://image.tmdb.org/t/p/w342/jFEa1TCyQB0WfQax1UC8sD4DFvk.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/9QuyDBnhtgrtyfG2qN1XpXowbf5.jpg",
+    "url": "https://www.themoviedb.org/movie/436994",
+    "poster_local": "/static/assets/portada/ns5447-poster.jpg"
+  },
+  "ns8036": {
+    "tmdb_id": 42684,
+    "titulo": "Skyline",
+    "sinopsis": "Se suponía que el viaje de Jarrod y Elaine al sur de California iba a ser una simple escapada de fin de semana para ir a ver al mejor amigo de Jarrod, Terry, y a su novia, Candice, por el cumpleaños de éste. Pero, cuando el amanecer parece llegar dos horas antes, provocado por una intensa e inquietante luz procedente de una fuente desconocida, su vida tal y como la conocen ha llegado a su fin. Desde las ventanas del ático de Terry, observan aterrados mientras por toda la ciudad la gente se ve atraída al exterior y desaparecen en inmensas naves alienígenas que cubren el cielo de Los Ángeles. Ahora, tendrán que hacer acopio de todo su instinto de supervivencia para evitar ser capturados por las miles de monstruosas criaturas que recorren la ciudad en busca de cualquier humano que haya logrado escapar de su asalto inicial. Desde tanques a zánganos o extraterrestres parecidos a hidras.",
+    "poster": "https://image.tmdb.org/t/p/w342/wHjODlF02JRO8ZUUl2c22hvpoAQ.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/22RHzAdZDXukBBFewCOT099jZWL.jpg",
+    "url": "https://www.themoviedb.org/movie/42684",
+    "poster_local": "/static/assets/portada/ns8036-poster.jpg"
+  },
+  "ns3799": {
+    "tmdb_id": 531306,
+    "titulo": "Campamento alienígena",
+    "sinopsis": "Cuatro adolescentes inadaptados se convierten por accidente en aliados cuando una raza alienígena invade su campamento de verano. Los cuatros jóvenes deberán superar sus miedos, vencer sus inseguridades y aprender a trabajar en equipo mientras intentan salvar el mundo.",
+    "poster": "https://image.tmdb.org/t/p/w342/xrobfFPe3Qy3LBra4dyKX4onR5l.jpg",
+    "fondo": "https://image.tmdb.org/t/p/w1280/1f7kMbB84GYUIzyLBp25mQMAvEU.jpg",
+    "url": "https://www.themoviedb.org/movie/531306",
+    "poster_local": "/static/assets/portada/ns3799-poster.jpg"
+  }
+}
